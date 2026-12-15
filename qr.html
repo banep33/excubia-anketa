@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excubia – QR kod ankete</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .qr-wrap { text-align: center; }
+    .qr-img { width: 100%; max-width: 340px; height: auto; display: block; margin: 8px auto 16px; border: 1px solid var(--border); border-radius: var(--radius); }
+    .qr-url { font-size: 16px; font-weight: 500; color: var(--theme-strong); word-break: break-all; }
+    .qr-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+    .qr-actions a { text-decoration: none; display: inline-flex; align-items: center; }
+    .steps { padding-left: 20px; margin: 0; color: var(--muted); }
+    .steps li { margin-bottom: 6px; }
+    @media print {
+      body { background: #fff; }
+      .no-print, .footer { display: none !important; }
+      .card { border: 0; }
+      .qr-img { max-width: 12cm; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="form">
+    <section class="card card--header qr-wrap">
+      <h1 class="form-title"><strong>Excubia</strong> – Anketa</h1>
+      <p>Skenirajte QR kod kamerom telefona i popunite kratku anonimnu anketu (oko 4 minuta).</p>
+      <img class="qr-img" src="qr/excubia-anketa-qr.svg" alt="QR kod koji vodi na anketu Excubia" width="340" height="340">
+      <p class="qr-url" id="url"></p>
+      <div class="qr-actions no-print">
+        <a class="btn btn--primary" href="qr/excubia-anketa-qr.png" download="excubia-anketa-qr.png">Preuzmi PNG (2048 px)</a>
+        <a class="btn" href="qr/excubia-anketa-qr.svg" download="excubia-anketa-qr.svg">Preuzmi SVG</a>
+        <button class="btn" type="button" onclick="window.print()">Odštampaj</button>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2 class="section-title" style="font-size:18px;margin-bottom:10px">Saveti za štampu</h2>
+      <ul class="steps">
+        <li>Za plakate i flajere koristite <b>SVG</b> (vektorski, oštar u svakoj veličini) ili PNG od 2048 px.</li>
+        <li>Preporučena veličina QR koda na papiru je najmanje <b>3 × 3 cm</b>; za plakat 8 cm i više.</li>
+        <li>Oko koda ostavite belu marginu (već je uključena u fajl) i štampajte tamno na svetloj podlozi.</li>
+        <li>Pre štampe skenirajte kod telefonom i proverite da se anketa otvara.</li>
+      </ul>
+    </section>
+
+    <footer class="footer no-print">
+      <p class="brand"><b>Excubia</b> ankete</p>
+    </footer>
+  </main>
+  <script src="assets/config.js"></script>
+  <script>
+    var u = (window.EXCUBIA_CONFIG || {}).PUBLIC_URL || '';
+    var el = document.getElementById('url');
+    var a = document.createElement('a');
+    a.href = u; a.textContent = u.replace(/^https:\/\//, ''); a.style.color = 'inherit';
+    el.appendChild(a);
+  </script>
+</body>
+</html>

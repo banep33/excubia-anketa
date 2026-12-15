@@ -1,0 +1,398 @@
+/* Excubia anketa – vizuelni jezik preuzet iz Google Forms reference:
+   Roboto, kartice 640px, radius 8px, ivica #dadce0, obojena traka na zaglavlju,
+   belo dugme sa senkom, sitan sivi footer. Boja teme: Excubia teal. */
+
+:root {
+  --theme: #00796b;
+  --theme-strong: #00695c;
+  --theme-tint: #e0f2f1;
+  --theme-tint-strong: #b2dfdb;
+  --bg: #e6f2f0;
+  --card: #ffffff;
+  --border: #dadce0;
+  --text: #202124;
+  --muted: #5f6368;
+  --error: #d93025;
+  --radius: 8px;
+  --shadow-btn: 0 1px 2px 0 rgba(60, 64, 67, .3), 0 1px 3px 1px rgba(60, 64, 67, .15);
+  --font: 'Roboto', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: .2px;
+}
+
+.form {
+  max-width: 640px;
+  margin: 12px auto 32px;
+}
+
+/* ---------- Banner ---------- */
+.banner {
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  background: var(--theme);
+  line-height: 0;
+}
+.banner svg { width: 100%; height: auto; display: block; }
+
+/* ---------- Kartice ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.card--header {
+  border-top: 10px solid var(--theme);
+  padding-top: 22px;
+}
+
+.form-title {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+.form-title strong { font-weight: 700; }
+
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px -24px;
+}
+
+.required-note { color: var(--error); font-size: 14px; margin: 0; }
+
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.facts li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.facts svg { flex: none; width: 20px; height: 20px; fill: var(--theme); margin-top: 0; }
+
+/* ---------- Zaglavlje segmenta ---------- */
+.stepper {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+}
+.stepper li { flex: 1; min-width: 0; }
+.stepper li.is-current { flex: 1.6; }
+.stepper button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: default;
+  text-align: left;
+}
+.stepper .dot {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  background: #f1f3f4;
+  color: var(--muted);
+}
+.stepper .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stepper .is-current button { border-color: var(--theme); color: var(--theme-strong); background: var(--theme-tint); font-weight: 500; }
+.stepper .is-current .dot { background: var(--theme); color: #fff; }
+.stepper .is-done .dot { background: var(--theme-tint-strong); color: var(--theme-strong); }
+.stepper button:not(:disabled) { cursor: pointer; }
+.stepper button:not(:disabled):hover { border-color: var(--theme); }
+.stepper button:disabled { opacity: .75; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--theme-strong);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  margin: 0 0 4px;
+}
+
+.section-title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ---------- Pitanje ---------- */
+.question-text {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  margin: 0 0 16px;
+  outline: none;
+}
+.question-text .req { color: var(--error); margin-left: 2px; }
+
+.options { display: grid; gap: 8px; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.option:hover { background: #f8f9fa; }
+.option input { position: absolute; opacity: 0; pointer-events: none; }
+
+.radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  display: grid;
+  place-items: center;
+  transition: border-color .15s;
+}
+.radio::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--theme);
+  transform: scale(0);
+  transition: transform .15s;
+}
+.option-label { font-size: 14px; line-height: 20px; }
+
+.option.is-selected { border-color: var(--theme); background: var(--theme-tint); }
+.option.is-selected .radio { border-color: var(--theme); }
+.option.is-selected .radio::after { transform: scale(1); }
+.option input:focus-visible + .radio { outline: 2px solid var(--theme); outline-offset: 3px; }
+
+.card.has-error { border-color: var(--error); }
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--error);
+  font-size: 12px;
+  margin-top: 14px;
+}
+.error-msg svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+/* ---------- Opis proizvoda (segment C) ---------- */
+.product {
+  background: linear-gradient(180deg, var(--theme-tint) 0%, #fff 70%);
+  border-color: var(--theme-tint-strong);
+}
+.product-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.product-head h2 { font-size: 20px; font-weight: 500; margin: 0; }
+.product-head .mark { width: 40px; height: 40px; flex: none; }
+.product-features {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.product-features li {
+  font-size: 12px;
+  color: var(--theme-strong);
+  background: #fff;
+  border: 1px solid var(--theme-tint-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.reminder { margin-bottom: 12px; }
+.reminder summary {
+  cursor: pointer;
+  color: var(--theme-strong);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 2px;
+  list-style-position: inside;
+}
+.reminder .card { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- Motivaciona poruka ---------- */
+.milestone { text-align: center; padding: 36px 24px; }
+.milestone .check {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--theme-tint);
+  display: grid;
+  place-items: center;
+}
+.milestone .check svg { width: 30px; height: 30px; fill: var(--theme); }
+.milestone-text { font-size: 18px; line-height: 26px; margin: 0 auto; max-width: 440px; outline: none; }
+.milestone-sub { color: var(--muted); margin-top: 8px !important; }
+
+/* ---------- Navigacija i napredak ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin: 4px 0 24px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .25px;
+  height: 36px;
+  padding: 0 24px;
+  border-radius: 4px;
+  border: 0;
+  cursor: pointer;
+  background: #fff;
+  color: var(--theme);
+  box-shadow: var(--shadow-btn);
+  transition: background-color .15s, box-shadow .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { background: #f6fbfa; }
+.btn:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
+.btn--primary { background: var(--theme); color: #fff; }
+.btn--primary:hover { background: var(--theme-strong); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+
+.progress {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.progress-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .08);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--theme);
+  border-radius: 5px;
+  transition: width .3s ease;
+}
+.progress-label { white-space: nowrap; }
+
+.link-btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  padding: 8px;
+  color: var(--theme);
+  cursor: pointer;
+  margin-left: auto;
+  border-radius: 4px;
+}
+.link-btn:hover { background: rgba(0, 121, 107, .06); }
+.link-btn.is-confirm { color: var(--error); }
+
+.submit-error {
+  color: var(--error);
+  background: #fce8e6;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin: 16px 0 0;
+  text-align: left;
+}
+
+/* ---------- Završni ekran ---------- */
+.thanks { text-align: center; padding: 40px 28px; }
+.thanks .mark { width: 56px; height: 56px; margin: 0 auto 18px; display: block; }
+.thanks h1 { font-size: 26px; line-height: 34px; font-weight: 400; margin: 0 0 14px; outline: none; }
+.thanks p { color: var(--muted); max-width: 480px; margin-left: auto !important; margin-right: auto !important; }
+.wordmark { margin-top: 24px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--theme-strong); font-weight: 500; }
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; font-size: 12px; color: var(--muted); }
+.footer p { margin: 0 0 6px; }
+.footer .brand { margin-top: 16px; font-size: 18px; color: #5f6368; }
+.footer .brand b { font-weight: 500; color: var(--theme-strong); }
+
+/* ---------- Animacija prelaza (diskretna) ---------- */
+.view-enter { animation: fade .18s ease-out; }
+@keyframes fade { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Responzivnost ---------- */
+@media (max-width: 680px) {
+  .form { margin: 0 16px 24px; padding-top: 12px; }
+  .form-title { font-size: 26px; line-height: 34px; }
+  .section-title { font-size: 21px; line-height: 28px; }
+  .card { padding: 20px 18px; }
+  .divider { margin: 16px -18px; }
+  .stepper .lbl { display: none; }
+  .stepper .is-current .lbl { display: inline; }
+  .stepper li.is-current { flex: 3; }
+  .stepper button { justify-content: center; }
+  .stepper .is-current button { justify-content: flex-start; }
+  .progress { order: -1; flex-basis: 100%; }
+  .btn { height: 42px; }
+}
+
+@media (max-width: 360px) {
+  .form { margin: 0 10px 20px; }
+  .stepper .is-current .lbl { display: none; }
+  .stepper li.is-current { flex: 1; }
+  .stepper .is-current button { justify-content: center; }
+}

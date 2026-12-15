@@ -1,0 +1,15 @@
+{
+  "name": "excubia-anketa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interaktivna anonimna anketa za poslovnu ideju Excubia (HealthTech).",
+  "type": "module",
+  "scripts": {
+    "build:gs": "node tools/build-apps-script.mjs",
+    "qr": "node tools/generate-qr.mjs",
+    "serve": "npx --yes http-server -p 8080 -c-1 ."
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
