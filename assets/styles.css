@@ -222,7 +222,8 @@ body {
   border-color: var(--theme-tint-strong);
 }
 .product-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.product-head h2 { font-size: 20px; font-weight: 500; margin: 0; }
+.product-head h3 { font-size: 20px; line-height: 28px; font-weight: 500; margin: 0; outline: none; }
+.product .milestone-sub { margin: 12px 0 0; max-width: none; }
 .product-head .mark { width: 40px; height: 40px; flex: none; }
 .product-features {
   list-style: none;
@@ -264,8 +265,8 @@ body {
   place-items: center;
 }
 .milestone .check svg { width: 30px; height: 30px; fill: var(--theme); }
-.milestone-text { font-size: 18px; line-height: 26px; margin: 0 auto; max-width: 440px; outline: none; }
-.milestone-sub { color: var(--muted); margin-top: 8px !important; }
+.card .milestone-text { font-size: 18px; line-height: 26px; margin: 0 auto; max-width: 440px; outline: none; }
+.card .milestone-sub { color: var(--muted); margin: 8px auto 0; max-width: 440px; }
 
 /* ---------- Navigacija i napredak ---------- */
 .nav {
@@ -337,20 +338,20 @@ body {
 .link-btn:hover { background: rgba(0, 121, 107, .06); }
 .link-btn.is-confirm { color: var(--error); }
 
-.submit-error {
+.card .submit-error {
   color: var(--error);
   background: #fce8e6;
   border-radius: var(--radius);
   padding: 12px 16px;
-  margin: 16px 0 0;
-  text-align: left;
+  margin: 16px auto 0;
+  max-width: 480px;
 }
 
 /* ---------- Završni ekran ---------- */
 .thanks { text-align: center; padding: 40px 28px; }
 .thanks .mark { width: 56px; height: 56px; margin: 0 auto 18px; display: block; }
 .thanks h1 { font-size: 26px; line-height: 34px; font-weight: 400; margin: 0 0 14px; outline: none; }
-.thanks p { color: var(--muted); max-width: 480px; margin-left: auto !important; margin-right: auto !important; }
+.card.thanks p { color: var(--muted); max-width: 480px; margin: 0 auto; }
 .wordmark { margin-top: 24px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--theme-strong); font-weight: 500; }
 
 /* ---------- Footer ---------- */
