@@ -103,8 +103,7 @@
     var n = answeredCount();
     var pct = Math.round((n / TOTAL) * 100);
     return '<div class="progress" role="progressbar" aria-label="Napredak ankete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '">' +
-      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-      '<span class="progress-label">' + n + ' od ' + TOTAL + ' · ' + pct + '%</span></div>';
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>';
   }
 
   function updateProgress() {
@@ -142,7 +141,7 @@
     }).join('');
 
     var sub;
-    if (step.type === 'question') sub = 'Pitanje ' + (step.qi + 1) + ' od ' + seg.questions.length;
+    if (step.type === 'question') sub = 'Pitanje ' + (step.qi + 1);
     else if (step.type === 'product') sub = 'Uvod';
     else sub = 'Celina završena';
 
@@ -160,7 +159,7 @@
       '<p>ova anketa je deo istraživanja tržišta u okviru predmeta Agilno IT poslovanje. Želimo da bolje razumemo kako porodice, staratelji i negovatelji brinu o starijim osobama i osobama kojima je potrebna svakodnevna podrška, sa kojim izazovima se susreću i šta misle o jednom mogućem tehnološkom rešenju.</p>' +
       '<p>Ne postoje tačni ni pogrešni odgovori – najviše nam pomaže vaše iskreno mišljenje.</p>' +
       '<ul class="facts">' +
-      '<li>' + icon('list') + '<span>20 pitanja u 4 kratke celine, jedno po ekranu</span></li>' +
+      '<li>' + icon('list') + '<span>4 kratke celine, jedno pitanje po ekranu</span></li>' +
       '<li>' + icon('clock') + '<span>Oko 4 minuta</span></li>' +
       '<li>' + icon('lock') + '<span>Anonimno – ne tražimo ime, telefon ni druge lične podatke</span></li>' +
       '</ul><hr class="divider"><p class="required-note">* Označava obavezno pitanje</p></section>' +

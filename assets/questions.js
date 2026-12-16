@@ -5,7 +5,7 @@ window.EXCUBIA_SURVEY = {
     {
       id: 'A',
       title: 'Vaša svakodnevica',
-      milestone: 'Odlično! Završili ste prvu celinu. Prešli ste 25% ankete.',
+      milestone: 'Odlično! Završili ste prvu celinu.',
       questions: [
         {
           id: 'A1',
@@ -115,7 +115,7 @@ window.EXCUBIA_SURVEY = {
     {
       id: 'C',
       title: 'Predstavljanje Excubie',
-      milestone: 'Još malo! Prešli ste 75% ankete.',
+      milestone: 'Još malo! Stigli ste do poslednje celine.',
       intro: {
         title: 'Šta je Excubia?',
         paragraphs: [
