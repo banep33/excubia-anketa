@@ -151,11 +151,11 @@
   function introHTML() {
     return '<section class="card card--header">' +
       '<h1 class="form-title" tabindex="-1" data-focus><strong>Excubia</strong> – Anketa</h1>' +
-      '<p>Poštovani,</p>' +
+      '<p>Poštovani/a,</p>' +
       '<p>Ova anketa je deo istraživanja tržišta u okviru predmeta Agilno IT poslovanje. Želimo da bolje razumemo kako porodice, staratelji i negovatelji brinu o starijim osobama i osobama kojima je potrebna svakodnevna podrška, sa kojim izazovima se susreću i šta misle o jednom mogućem tehnološkom rešenju.</p>' +
       '<p>Ne postoje tačni ni pogrešni odgovori – najviše nam pomaže vaše iskreno mišljenje.</p>' +
-      '<ul class="facts">' +
-      '</ul><hr class="divider"><p class="required-note">* Označava obavezno pitanje</p></section>' +
+      '<p><strong>Anketa je anonimna. Ne prikupljamo ime, kontakt podatke ni druge lične podatke.</strong></p>' +
+      '<hr class="divider"><p class="required-note">* Označava obavezno pitanje</p></section>' +
       navHTML(steps[0]);
   }
 
