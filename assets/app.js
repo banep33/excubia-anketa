@@ -61,9 +61,8 @@
   }
 
   var state = loadState();
-  var ui = { error: false, sending: false, submitError: '', confirmClear: false };
+  var ui = { error: false, sending: false, submitError: '' };
   var alreadySubmitted = !!storage.get(DONE_KEY);
-  var confirmTimer = null;
 
   function save() { storage.set(DRAFT_KEY, state); }
 
@@ -121,10 +120,6 @@
         (ui.sending ? 'Slanje…' : 'Pošalji odgovore') + '</button>';
     } else {
       html += '<button type="button" class="btn" data-action="next">' + (step.type === 'milestone' ? 'Nastavi' : 'Dalje') + '</button>';
-    }
-    if (answeredCount() > 0 && !ui.sending) {
-      html += '<button type="button" class="link-btn' + (ui.confirmClear ? ' is-confirm' : '') + '" data-action="clear">' +
-        (ui.confirmClear ? 'Potvrdite brisanje' : 'Obriši upitnik') + '</button>';
     }
     return html + '</div>';
   }
@@ -243,7 +238,6 @@
     state.maxStep = Math.max(state.maxStep, i);
     ui.error = false;
     ui.submitError = '';
-    ui.confirmClear = false;
     save();
     render(true);
   }
@@ -265,19 +259,6 @@
 
   function back() {
     if (state.step > 0 && !ui.sending) go(state.step - 1);
-  }
-
-  function clearForm() {
-    if (!ui.confirmClear) {
-      ui.confirmClear = true;
-      render(false);
-      clearTimeout(confirmTimer);
-      confirmTimer = setTimeout(function () { ui.confirmClear = false; render(false); }, 4000);
-      return;
-    }
-    clearTimeout(confirmTimer);
-    state = freshState();
-    go(0);
   }
 
   /* ---------- Slanje ---------- */
@@ -343,7 +324,6 @@
     var action = btn.getAttribute('data-action');
     if (action === 'next') next();
     else if (action === 'back') back();
-    else if (action === 'clear') clearForm();
     else if (btn.hasAttribute('data-goto')) go(parseInt(btn.getAttribute('data-goto'), 10));
   });
 
@@ -366,11 +346,6 @@
       card.querySelector('.options').removeAttribute('aria-invalid');
     }
     updateProgress();
-    // Dugme „Obriši upitnik” se pojavljuje posle prvog odgovora.
-    if (!view.querySelector('[data-action="clear"]')) {
-      view.querySelector('.nav').insertAdjacentHTML('beforeend',
-        '<button type="button" class="link-btn" data-action="clear">Obriši upitnik</button>');
-    }
   });
 
   document.addEventListener('keydown', function (e) {
