@@ -122,7 +122,6 @@
     } else {
       html += '<button type="button" class="btn" data-action="next">' + (step.type === 'milestone' ? 'Nastavi' : 'Dalje') + '</button>';
     }
-    html += progressHTML();
     if (answeredCount() > 0 && !ui.sending) {
       html += '<button type="button" class="link-btn' + (ui.confirmClear ? ' is-confirm' : '') + '" data-action="clear">' +
         (ui.confirmClear ? 'Potvrdite brisanje' : 'Obriši upitnik') + '</button>';
@@ -130,7 +129,8 @@
     return html + '</div>';
   }
 
-  function segmentHeaderHTML(step) {
+  // Jedan blok po ekranu: napredak, segmenti, naslov, sadržaj i navigacija.
+  function blockHTML(step, content) {
     var seg = step.seg;
     var items = SURVEY.segments.map(function (s) {
       var cls = s.index === seg.index ? 'is-current' : (s.index < seg.index ? 'is-done' : '');
@@ -140,15 +140,11 @@
         '<span class="dot">' + (s.index < seg.index ? '✓' : s.id) + '</span><span class="lbl">' + esc(s.title) + '</span></button></li>';
     }).join('');
 
-    var sub;
-    if (step.type === 'question') sub = 'Pitanje ' + (step.qi + 1);
-    else if (step.type === 'product') sub = 'Uvod';
-    else sub = 'Celina završena';
-
-    return '<section class="card card--header">' +
+    return '<section class="card card--header block">' + progressHTML() +
       '<ol class="stepper" aria-label="Segmenti ankete">' + items + '</ol>' +
-      '<p class="eyebrow">Segment ' + seg.id + ' · ' + sub + '</p>' +
-      '<h2 class="section-title">' + esc(seg.title) + '</h2></section>';
+      '<h2 class="section-title">' + esc(seg.title) + '</h2>' +
+      '<hr class="divider">' + content +
+      '<hr class="divider">' + navHTML(step) + '</section>';
   }
 
   /* ---------- Ekrani ---------- */
@@ -156,12 +152,9 @@
     return '<section class="card card--header">' +
       '<h1 class="form-title" tabindex="-1" data-focus><strong>Excubia</strong> – Anketa</h1>' +
       '<p>Poštovani,</p>' +
-      '<p>ova anketa je deo istraživanja tržišta u okviru predmeta Agilno IT poslovanje. Želimo da bolje razumemo kako porodice, staratelji i negovatelji brinu o starijim osobama i osobama kojima je potrebna svakodnevna podrška, sa kojim izazovima se susreću i šta misle o jednom mogućem tehnološkom rešenju.</p>' +
+      '<p>Ova anketa je deo istraživanja tržišta u okviru predmeta Agilno IT poslovanje. Želimo da bolje razumemo kako porodice, staratelji i negovatelji brinu o starijim osobama i osobama kojima je potrebna svakodnevna podrška, sa kojim izazovima se susreću i šta misle o jednom mogućem tehnološkom rešenju.</p>' +
       '<p>Ne postoje tačni ni pogrešni odgovori – najviše nam pomaže vaše iskreno mišljenje.</p>' +
       '<ul class="facts">' +
-      '<li>' + icon('list') + '<span>4 kratke celine, jedno pitanje po ekranu</span></li>' +
-      '<li>' + icon('clock') + '<span>Oko 4 minuta</span></li>' +
-      '<li>' + icon('lock') + '<span>Anonimno – ne tražimo ime, telefon ni druge lične podatke</span></li>' +
       '</ul><hr class="divider"><p class="required-note">* Označava obavezno pitanje</p></section>' +
       navHTML(steps[0]);
   }
@@ -169,13 +162,13 @@
   function questionHTML(step) {
     var q = step.q;
     var selected = state.answers[q.id];
-    var html = segmentHeaderHTML(step);
+    var html = '';
     if (step.seg.id === 'C' || step.seg.id === 'D') {
       var cSeg = SURVEY.segments[2];
       html += '<details class="reminder"><summary>Podsetnik: ' + esc(cSeg.intro.title) + '</summary>' +
-        '<div class="card">' + productBody(cSeg) + '</div></details>';
+        '<div class="reminder-body">' + productBody(cSeg) + '</div></details>';
     }
-    html += '<section class="card question' + (ui.error ? ' has-error' : '') + '">' +
+    html += '<div class="question' + (ui.error ? ' has-error' : '') + '">' +
       '<h3 class="question-text" id="qt-' + q.id + '" tabindex="-1" data-focus>' + esc(q.text) +
       '<span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (obavezno)</span></h3>' +
       '<div class="options" role="radiogroup" aria-labelledby="qt-' + q.id + '" aria-required="true"' +
@@ -188,17 +181,16 @@
     });
     html += '</div>';
     if (ui.error) html += '<div class="error-msg" id="err-' + q.id + '" role="alert">' + icon('error') + 'Ovo je obavezno pitanje</div>';
-    return html + '</section>' + navHTML(step);
+    return blockHTML(step, html + '</div>');
   }
 
   function productHTML(step) {
     var seg = step.seg;
-    return segmentHeaderHTML(step) +
-      '<section class="card product">' +
+    return blockHTML(step,
+      '<div class="product">' +
       '<div class="product-head">' + MARK + '<h3 tabindex="-1" data-focus>' + esc(seg.intro.title) + '</h3></div>' +
       productBody(seg) +
-      '<p class="milestone-sub">U nastavku vas molimo za mišljenje o ovakvom rešenju.</p></section>' +
-      navHTML(step);
+      '<p class="milestone-sub">U nastavku vas molimo za mišljenje o ovakvom rešenju.</p></div>');
   }
 
   function milestoneHTML(step) {
@@ -207,10 +199,9 @@
       extra = '<p class="milestone-sub">Kliknite na „Pošalji odgovore” kako bismo sačuvali vaše odgovore.</p>';
       if (ui.submitError) extra += '<p class="submit-error" role="alert">' + esc(ui.submitError) + '</p>';
     }
-    return segmentHeaderHTML(step) +
-      '<section class="card milestone"><div class="check">' + icon('check') + '</div>' +
-      '<p class="milestone-text" tabindex="-1" data-focus>' + esc(step.seg.milestone) + '</p>' + extra + '</section>' +
-      navHTML(step);
+    return blockHTML(step,
+      '<div class="milestone"><div class="check">' + icon('check') + '</div>' +
+      '<p class="milestone-text" tabindex="-1" data-focus>' + esc(step.seg.milestone) + '</p>' + extra + '</div>');
   }
 
   function thanksHTML(title, text) {

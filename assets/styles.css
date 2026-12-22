@@ -136,15 +136,6 @@ body {
 .stepper button:not(:disabled):hover { border-color: var(--theme); }
 .stepper button:disabled { opacity: .75; }
 
-.eyebrow {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--theme-strong);
-  text-transform: uppercase;
-  letter-spacing: .8px;
-  margin: 0 0 4px;
-}
-
 .section-title {
   font-size: 24px;
   line-height: 32px;
@@ -205,7 +196,8 @@ body {
 .option.is-selected .radio::after { transform: scale(1); }
 .option input:focus-visible + .radio { outline: 2px solid var(--theme); outline-offset: 3px; }
 
-.card.has-error { border-color: var(--error); }
+.question { outline: none; }
+.question.has-error .option { border-color: var(--error); }
 .error-msg {
   display: flex;
   align-items: center;
@@ -219,7 +211,9 @@ body {
 /* ---------- Opis proizvoda (segment C) ---------- */
 .product {
   background: linear-gradient(180deg, var(--theme-tint) 0%, #fff 70%);
-  border-color: var(--theme-tint-strong);
+  border: 1px solid var(--theme-tint-strong);
+  border-radius: var(--radius);
+  padding: 20px;
 }
 .product-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .product-head h3 { font-size: 20px; line-height: 28px; font-weight: 500; margin: 0; outline: none; }
@@ -242,7 +236,7 @@ body {
   padding: 4px 10px;
 }
 
-.reminder { margin-bottom: 12px; }
+.reminder { margin-bottom: 16px; }
 .reminder summary {
   cursor: pointer;
   color: var(--theme-strong);
@@ -251,10 +245,19 @@ body {
   padding: 4px 2px;
   list-style-position: inside;
 }
-.reminder .card { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.reminder-body {
+  margin: 8px 0 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--muted);
+}
+.reminder-body p { margin: 0 0 12px; }
+.reminder-body p:last-child { margin-bottom: 0; }
 
 /* ---------- Motivaciona poruka ---------- */
-.milestone { text-align: center; padding: 36px 24px; }
+.milestone { text-align: center; padding: 16px 0; }
 .milestone .check {
   width: 56px;
   height: 56px;
@@ -276,6 +279,7 @@ body {
   flex-wrap: wrap;
   margin: 4px 0 24px;
 }
+.block .nav { margin: 0; }
 
 .btn {
   font: inherit;
@@ -300,8 +304,7 @@ body {
 .btn[disabled] { opacity: .6; cursor: wait; }
 
 .progress {
-  flex: 1;
-  min-width: 160px;
+  margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -385,7 +388,6 @@ body {
   .stepper li.is-current { flex: 3; }
   .stepper button { justify-content: center; }
   .stepper .is-current button { justify-content: flex-start; }
-  .progress { order: -1; flex-basis: 100%; }
   .btn { height: 42px; }
 }
 
