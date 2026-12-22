@@ -98,16 +98,28 @@
     return seg.intro.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
   }
 
+  // Traka se iscrtava sa prethodnom širinom, pa updateProgress() menja širinu
+  // postojećeg elementa – tako CSS tranzicija glatko animira promenu.
+  var shownPct = 0;
+
+  function progressPct() {
+    return Math.round((answeredCount() / TOTAL) * 100);
+  }
+
   function progressHTML() {
-    var n = answeredCount();
-    var pct = Math.round((n / TOTAL) * 100);
-    return '<div class="progress" role="progressbar" aria-label="Napredak ankete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '">' +
-      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>';
+    return '<div class="progress" role="progressbar" aria-label="Napredak ankete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + progressPct() + '">' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + shownPct + '%"></div></div></div>';
   }
 
   function updateProgress() {
     var el = document.querySelector('.progress');
-    if (el) el.outerHTML = progressHTML();
+    if (!el) return;
+    var pct = progressPct();
+    var fill = el.querySelector('.progress-fill');
+    el.setAttribute('aria-valuenow', pct);
+    void fill.offsetWidth;
+    fill.style.width = pct + '%';
+    shownPct = pct;
   }
 
   function navHTML(step) {
@@ -222,6 +234,7 @@
     else html = milestoneHTML(step);
 
     view.innerHTML = html;
+    updateProgress();
     if (moveFocus) {
       view.classList.remove('view-enter');
       void view.offsetWidth;
